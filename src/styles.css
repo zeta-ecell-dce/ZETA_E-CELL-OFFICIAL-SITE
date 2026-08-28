@@ -1,0 +1,149 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* ZETA brand tokens */
+  --color-zeta-blue: var(--zeta-blue);
+  --color-zeta-cyan: var(--zeta-cyan);
+  --color-zeta-navy: var(--zeta-navy);
+  --color-zeta-graphite: var(--zeta-graphite);
+  --color-zeta-silver: var(--zeta-silver);
+  --color-zeta-smoke: var(--zeta-smoke);
+  --color-zeta-hairline: var(--zeta-hairline);
+
+  --font-display: "Orbitron", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-grotesk: "Space Grotesk", sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* ZETA palette */
+  --zeta-blue: #2062ff;
+  --zeta-cyan: #37d5ff;
+  --zeta-navy: #11223d;
+  --zeta-graphite: #0d0f14;
+  --zeta-silver: #d0d5dd;
+  --zeta-smoke: #aeb6c2;
+  --zeta-hairline: rgba(208, 213, 221, 0.14);
+
+  /* shadcn semantic tokens mapped to ZETA */
+  --background: #000000;
+  --foreground: #d0d5dd;
+  --card: #0d0f14;
+  --card-foreground: #d0d5dd;
+  --popover: #0d0f14;
+  --popover-foreground: #d0d5dd;
+  --primary: #2062ff;
+  --primary-foreground: #ffffff;
+  --secondary: #11223d;
+  --secondary-foreground: #d0d5dd;
+  --muted: #11223d;
+  --muted-foreground: #aeb6c2;
+  --accent: #11223d;
+  --accent-foreground: #d0d5dd;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(208, 213, 221, 0.14);
+  --input: rgba(208, 213, 221, 0.14);
+  --ring: #2062ff;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    background-color: #000000;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--zeta-blue) 40%, transparent);
+    color: #ffffff;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+@utility eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--zeta-blue);
+}
+
+@utility glass-panel {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 40%),
+    rgba(13, 15, 20, 0.6);
+  border: 1px solid var(--zeta-hairline);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@utility hairline {
+  border: 1px solid var(--zeta-hairline);
+}
+
+@utility text-silver {
+  color: var(--zeta-silver);
+}
+
+@utility text-smoke {
+  color: var(--zeta-smoke);
+}
+
+@utility text-zeta-blue {
+  color: var(--zeta-blue);
+}
+
+@utility bg-zeta-blue {
+  background-color: var(--zeta-blue);
+}
+
+@utility border-hairline {
+  border-color: var(--zeta-hairline);
+}
